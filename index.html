@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atul Kumar — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .ham-span { display: block; width: 28px; height: 2px; background: black; border-radius: 2px; transition: all 0.3s ease-in-out; }
+    .ham-icon.open .ham-span:first-child { transform: rotate(45deg) translate(5px, 7px); }
+    .ham-icon.open .ham-span:nth-child(2) { opacity: 0; }
+    .ham-icon.open .ham-span:last-child  { transform: rotate(-45deg) translate(5px, -7px); }
+    .menu-links { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; }
+    .menu-links.open { max-height: 300px; }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- DESKTOP NAV -->
+  <nav class="hidden md:flex justify-between items-center px-[10%] h-[70px] border-b border-gray-200">
+    <div class="text-xl font-semibold cursor-default">Atul Kumar</div>
+    <ul class="flex gap-10 list-none text-[15px]">
+      <li><a href="#about"      class="text-gray-800 hover:text-gray-500 hover:underline underline-offset-8 decoration-gray-300 transition-all duration-300">About</a></li>
+      <li><a href="#experience" class="text-gray-800 hover:text-gray-500 hover:underline underline-offset-8 decoration-gray-300 transition-all duration-300">Experience</a></li>
+      <li><a href="#projects"   class="text-gray-800 hover:text-gray-500 hover:underline underline-offset-8 decoration-gray-300 transition-all duration-300">Projects</a></li>
+      <li><a href="#contact"    class="text-gray-800 hover:text-gray-500 hover:underline underline-offset-8 decoration-gray-300 transition-all duration-300">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HAMBURGER NAV -->
+  <nav class="flex md:hidden justify-between items-center px-6 h-[70px] border-b border-gray-200">
+    <div class="text-lg font-semibold cursor-default">Atul Kumar</div>
+    <div class="relative">
+      <div class="ham-icon flex flex-col gap-[5px] cursor-pointer p-1" onclick="toggleMenu()">
+        <span class="ham-span"></span>
+        <span class="ham-span"></span>
+        <span class="ham-span"></span>
+      </div>
+      <div class="menu-links absolute right-0 top-full bg-white border border-gray-200 rounded-xl w-44 z-50">
+        <li class="list-none"><a href="#about"      onclick="toggleMenu()" class="block px-5 py-3 text-[14px] text-gray-800 hover:text-gray-500 transition-all">About</a></li>
+        <li class="list-none"><a href="#experience" onclick="toggleMenu()" class="block px-5 py-3 text-[14px] text-gray-800 hover:text-gray-500 transition-all">Experience</a></li>
+        <li class="list-none"><a href="#projects"   onclick="toggleMenu()" class="block px-5 py-3 text-[14px] text-gray-800 hover:text-gray-500 transition-all">Projects</a></li>
+        <li class="list-none"><a href="#contact"    onclick="toggleMenu()" class="block px-5 py-3 text-[14px] text-gray-800 hover:text-gray-500 transition-all">Contact</a></li>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROFILE SECTION -->
+  <section class="flex flex-col md:flex-row justify-center items-center gap-16 px-[10%] py-16 min-h-[85vh]">
+    <div class="w-[240px] h-[240px] md:w-[360px] md:h-[360px] rounded-full overflow-hidden flex-shrink-0 border-4 border-gray-200">
+      <img src="./assets/ok.jpg" alt="Atul Kumar" class="w-full h-full object-cover"/>
+    </div>
+    <div class="text-center">
+      <p class="text-[15px] font-medium text-gray-500 mb-1">Hello, I'm</p>
+      <h1 class="text-4xl md:text-5xl font-bold mb-2">Atul Kumar</h1>
+      <p class="text-xl md:text-2xl font-medium text-gray-500 mb-8">Frontend Developer</p>
+      <div class="flex justify-center gap-4 mb-6 flex-wrap">
+        <button onclick="window.open('assets/resume.pdf')"
+          class="font-medium text-[14px] px-6 py-3 w-36 rounded-full border border-gray-800 bg-transparent text-gray-800 hover:bg-gray-800 hover:text-white transition-all duration-300">
+          Download CV
+        </button>
+        <button onclick="location.href='#contact'"
+          class="font-medium text-[14px] px-6 py-3 w-36 rounded-full border border-gray-800 bg-gray-800 text-white hover:bg-black transition-all duration-300">
+          Contact Info
+        </button>
+      </div>
+      <div class="flex justify-center gap-4">
+        <img src="./assets/linkedin.png" alt="LinkedIn" class="h-8 cursor-pointer hover:opacity-60 transition-all duration-300" onclick="location.href='https://linkedin.com/'"/>
+        <img src="./assets/github.png"   alt="GitHub"   class="h-8 cursor-pointer hover:opacity-60 transition-all duration-300" onclick="location.href='https://github.com/repos?q=owner%3A%40me'"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="px-[10%] py-16 bg-gray-50">
+    <p class="text-center text-[13px] font-medium text-gray-500 mb-1">Get To Know More</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">About Me</h2>
+    <div class="flex flex-col md:flex-row justify-center items-center gap-14">
+      <div class="w-[200px] h-[200px] md:w-[280px] md:h-[280px] flex-shrink-0 rounded-3xl overflow-hidden">
+        <img src="./assets/ok2.png" alt="About" class="w-full h-full object-cover"/>
+      </div>
+      <div class="flex flex-col gap-6 max-w-xl w-full">
+        <div class="flex gap-4 flex-wrap">
+          <div class="flex-1 min-w-[140px] text-center border border-gray-200 rounded-2xl px-5 py-5 bg-white">
+            <img src="./assets/experience.png" alt="" class="h-8 mx-auto mb-2"/>
+            <h3 class="font-semibold text-[14px] mb-1">Experience</h3>
+            <p class="text-gray-500 text-[13px]">1+ year<br/>Frontend Dev</p>
+          </div>
+          <div class="flex-1 min-w-[140px] text-center border border-gray-200 rounded-2xl px-5 py-5 bg-white">
+            <img src="./assets/education.png" alt="" class="h-8 mx-auto mb-2"/>
+            <h3 class="font-semibold text-[14px] mb-1">Education</h3>
+            <p class="text-gray-500 text-[13px]">B.Tech IT<br/>IMS EC (AKTU 2025)</p>
+          </div>
+        </div>
+        <p class="text-gray-500 text-[14px] leading-relaxed text-justify">
+          Passionate frontend developer with a strong foundation in HTML, CSS, and JavaScript.
+          Currently building toward MERN stack expertise through self-directed learning and real-world project building.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience" class="px-[10%] py-16">
+    <p class="text-center text-[13px] font-medium text-gray-500 mb-1">Explore My</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Experience</h2>
+    <div class="flex justify-center">
+      <div class="border border-gray-200 rounded-2xl px-8 py-8 bg-white w-full max-w-md">
+        <h3 class="text-center text-[15px] font-semibold text-gray-500 mb-6">Frontend Development</h3>
+        <div class="grid grid-cols-2 gap-y-4 gap-x-6">
+          <div class="flex items-center gap-2"><img src="./assets/checkmark.png" class="h-5 cursor-default"/><div><p class="text-[13px] font-medium">HTML</p><p class="text-[12px] text-gray-400">Experienced</p></div></div>
+          <div class="flex items-center gap-2"><img src="./assets/checkmark.png" class="h-5 cursor-default"/><div><p class="text-[13px] font-medium">CSS</p><p class="text-[12px] text-gray-400">Experienced</p></div></div>
+          <div class="flex items-center gap-2"><img src="./assets/checkmark.png" class="h-5 cursor-default"/><div><p class="text-[13px] font-medium">JavaScript</p><p class="text-[12px] text-gray-400">Intermediate</p></div></div>
+          <div class="flex items-center gap-2"><img src="./assets/checkmark.png" class="h-5 cursor-default"/><div><p class="text-[13px] font-medium">React</p><p class="text-[12px] text-gray-400">Basic</p></div></div>
+          <div class="flex items-center gap-2"><img src="./assets/checkmark.png" class="h-5 cursor-default"/><div><p class="text-[13px] font-medium">Tailwind</p><p class="text-[12px] text-gray-400">Basic</p></div></div>
+          <div class="flex items-center gap-2"><img src="./assets/checkmark.png" class="h-5 cursor-default"/><div><p class="text-[13px] font-medium">Git</p><p class="text-[12px] text-gray-400">Intermediate</p></div></div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="px-[10%] py-16 bg-gray-50">
+    <p class="text-center text-[13px] font-medium text-gray-500 mb-1">Browse My Recent</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Projects</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="flex flex-col items-center text-center border border-gray-200 rounded-2xl px-6 py-6 bg-white gap-4">
+        <img src="./assets/snake.webp" alt="Project 1" class="w-full h-44 object-cover rounded-xl"/>
+        <h3 class="text-[15px] font-semibold">Snake Game</h3>
+        <div class="flex gap-3">
+          <button onclick="location.href='https://github.com/AtulKumar99/Basics-Projects'" class="text-[13px] font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-800 hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300">Github</button>
+          <button onclick="location.href='https://github.com/AtulKumar99/Basics-Projects'" class="text-[13px] font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-800 hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300">Live Demo</button>
+        </div>
+      </div>
+      <div class="flex flex-col items-center text-center border border-gray-200 rounded-2xl px-6 py-6 bg-white gap-4">
+        <img src="./assets/project-2.png" alt="Project 2" class="w-full h-44 object-cover rounded-xl"/>
+        <h3 class="text-[15px] font-semibold">Project Two</h3>
+        <div class="flex gap-3">
+          <button onclick="location.href='https://github.com/AtulKumar99/Basics-Projects'" class="text-[13px] font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-800 hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300">Github</button>
+          <button onclick="location.href='https://github.com/AtulKumar99/Basics-Projects'" class="text-[13px] font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-800 hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300">Live Demo</button>
+        </div>
+      </div>
+      <div class="flex flex-col items-center text-center border border-gray-200 rounded-2xl px-6 py-6 bg-white gap-4">
+        <img src="./assets/project-3.png" alt="Project 3" class="w-full h-44 object-cover rounded-xl"/>
+        <h3 class="text-[15px] font-semibold">Project Three</h3>
+        <div class="flex gap-3">
+          <button onclick="location.href='https://github.com/'" class="text-[13px] font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-800 hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300">Github</button>
+          <button onclick="location.href='https://github.com/'" class="text-[13px] font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-800 hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300">Live Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="flex flex-col items-center justify-center px-[10%] py-16 min-h-[60vh]">
+    <p class="text-[13px] font-medium text-gray-500 mb-1">Get in Touch</p>
+    <h2 class="text-3xl md:text-4xl font-bold mb-10">Contact Me</h2>
+    <div class="flex flex-wrap justify-center gap-6 border border-gray-200 rounded-2xl px-10 py-6 bg-white">
+      <div class="flex items-center gap-3">
+        <img src="./assets/email.png" alt="Email" class="h-9 cursor-default"/>
+        <p class="text-[14px]"><a href="mailto:atulkashyap9319@gmail.com" class="text-gray-800 hover:text-gray-500 transition-all duration-300">atulkashyap9319@gmail.com</a></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <img src="./assets/linkedin.png" alt="LinkedIn" class="h-8 cursor-default"/>
+        <p class="text-[14px]"><a href="https://linkedin.com" class="text-gray-800 hover:text-gray-500 transition-all duration-300">LinkedIn</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="px-[10%] py-8 border-t border-gray-200">
+    <ul class="flex justify-center gap-8 list-none text-[13px] mb-4 flex-wrap">
+      <li><a href="#about"      class="text-gray-800 hover:text-gray-500 transition-all duration-300">About</a></li>
+      <li><a href="#experience" class="text-gray-800 hover:text-gray-500 transition-all duration-300">Experience</a></li>
+      <li><a href="#projects"   class="text-gray-800 hover:text-gray-500 transition-all duration-300">Projects</a></li>
+      <li><a href="#contact"    class="text-gray-800 hover:text-gray-500 transition-all duration-300">Contact</a></li>
+    </ul>
+    <p class="text-center text-gray-400 text-[12px]">Copyright &copy; 2025 Atul Kumar. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.querySelector(".menu-links");
+      const icon = document.querySelector(".ham-icon");
+      menu.classList.toggle("open");
+      icon.classList.toggle("open");
+    }
+  </script>
+</body>
+</html>
